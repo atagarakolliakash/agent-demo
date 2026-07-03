@@ -95,7 +95,7 @@ class BlindSendFileAssignmentTest extends LessonTest {
     mockMvc
         .perform(
             MockMvcRequestBuilders.post("/xxe/blind")
-                .content(String.format(content, targetFile.toString())))
+                .content(String.format(content, targetFile.toString() /* TODO: replace String.format with PreparedStatement; bind: targetFile.toString( */)))
         .andExpect(status().isOk());
     containsComment("Nice try, you need to send the file to WebWolf");
   }

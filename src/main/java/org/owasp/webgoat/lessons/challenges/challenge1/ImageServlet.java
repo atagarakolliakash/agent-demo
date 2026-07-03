@@ -31,7 +31,7 @@ public class ImageServlet {
             .getInputStream()
             .readAllBytes();
 
-    String pincode = String.format("%04d", PINCODE);
+    String pincode = String.format("%04d", PINCODE) /* TODO: replace String.format with PreparedStatement; bind: PINCODE */;
 
     in[81216] = (byte) pincode.charAt(0);
     in[81217] = (byte) pincode.charAt(1);

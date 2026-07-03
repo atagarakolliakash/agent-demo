@@ -131,7 +131,7 @@ public class PasswordResetLessonIntegrationTest extends IntegrationTest {
   private void clickForgotEmailLink(String user, boolean localhost) {
       RestAssured.given()
         .when()
-        .header(HttpHeaders.HOST, String.format("%s:%s", localhost ? "localhost" : "127.0.0.1" , webWolfUrlConfig.port()))
+        .header(HttpHeaders.HOST, String.format("%s:%s", localhost ? "localhost" : "127.0.0.1" , webWolfUrlConfig.port() /* TODO: replace String.format with PreparedStatement; bind: localhost ? "localhost" : "127.0.0.1" , webWolfUrlConfig.port( */))
         .relaxedHTTPSValidation()
         .cookie("JSESSIONID", getWebGoatCookie())
         .formParams("email", user)
