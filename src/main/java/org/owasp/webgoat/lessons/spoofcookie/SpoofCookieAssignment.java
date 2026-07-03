@@ -77,7 +77,7 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
       response.addCookie(newCookie);
       return informationMessage(this)
           .feedback("spoofcookie.login")
-          .output(String.format(COOKIE_INFO, lowerCasedUsername, newCookie.getValue()))
+          .output(String.format(COOKIE_INFO, lowerCasedUsername, newCookie.getValue() /* TODO: replace String.format with PreparedStatement; bind: lowerCasedUsername, newCookie.getValue( */))
           .build();
     }
 
@@ -98,7 +98,7 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
       }
       return failed(this)
           .feedback("spoofcookie.cookie-login")
-          .output(String.format(COOKIE_INFO, cookieUsername, cookieValue))
+          .output(String.format(COOKIE_INFO, cookieUsername, cookieValue) /* TODO: replace String.format with PreparedStatement; bind: cookieUsername, cookieValue */)
           .build();
     }
 

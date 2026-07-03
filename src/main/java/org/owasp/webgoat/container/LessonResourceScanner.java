@@ -41,6 +41,6 @@ public class LessonResourceScanner {
   }
 
   public List<String> applyPattern(String pattern) {
-    return lessons.stream().map(lesson -> String.format(pattern, lesson)).toList();
+    return lessons.stream().map(lesson -> String.format(pattern, lesson) /* TODO: replace String.format with PreparedStatement; bind: lesson */).toList();
   }
 }

@@ -88,7 +88,7 @@ public class ResetLinkAssignmentForgotPassword implements AssignmentEndpoint {
     PasswordResetEmail mail =
         PasswordResetEmail.builder()
             .title("Your password reset link")
-            .contents(String.format(ResetLinkAssignment.TEMPLATE, host, resetLink))
+            .contents(String.format(ResetLinkAssignment.TEMPLATE, host, resetLink) /* TODO: replace String.format with PreparedStatement; bind: host, resetLink */)
             .sender("password-reset@webgoat-cloud.net")
             .recipient(username)
             .build();
@@ -101,7 +101,7 @@ public class ResetLinkAssignmentForgotPassword implements AssignmentEndpoint {
       HttpEntity httpEntity = new HttpEntity(httpHeaders);
       new RestTemplate()
           .exchange(
-              String.format("%s/PasswordReset/reset/reset-password/%s", webWolfURL, resetLink),
+              String.format("%s/PasswordReset/reset/reset-password/%s", webWolfURL, resetLink) /* TODO: replace String.format with PreparedStatement; bind: webWolfURL, resetLink */,
               HttpMethod.GET,
               httpEntity,
               Void.class);

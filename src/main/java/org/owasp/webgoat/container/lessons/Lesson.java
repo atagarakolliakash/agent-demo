@@ -80,7 +80,7 @@ public abstract class Lesson {
    * @return a {@link java.lang.String} object.
    */
   public String getLink() {
-    return String.format("%s%s.lesson", getPath(), getId());
+    return String.format("%s%s.lesson", getPath() /* TODO: replace String.format with PreparedStatement; bind: getPath( */, getId());
   }
 
   /**

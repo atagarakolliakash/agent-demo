@@ -104,7 +104,7 @@ public class FileServer {
     if (files != null) {
       for (File file : files) {
         String size = FileUtils.byteCountToDisplaySize(file.length());
-        String link = String.format("files/%s/%s", username, file.getName());
+        String link = String.format("files/%s/%s", username, file.getName() /* TODO: replace String.format with PreparedStatement; bind: username, file.getName( */);
         uploadedFiles.add(
             new UploadedFile(file.getName(), size, link, getCreationTime(timezone, file)));
       }

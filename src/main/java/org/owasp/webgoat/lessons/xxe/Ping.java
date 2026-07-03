@@ -27,7 +27,7 @@ public class Ping {
       @RequestHeader("User-Agent") String userAgent,
       @RequestParam(required = false) String text,
       @CurrentUsername String username) {
-    String logLine = String.format("%s %s %s", "GET", userAgent, text);
+    String logLine = String.format("%s %s %s", "GET", userAgent, text) /* TODO: replace String.format with PreparedStatement; bind: "GET", userAgent, text */;
     log.debug(logLine);
     File logFile = new File(webGoatHomeDirectory, "/XXE/log" + username + ".txt");
     try {

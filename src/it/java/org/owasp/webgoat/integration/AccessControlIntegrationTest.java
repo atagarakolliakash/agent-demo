@@ -43,7 +43,7 @@ class AccessControlIntegrationTest extends IntegrationTest {
         .relaxedHTTPSValidation()
         .cookie("JSESSIONID", getWebGoatCookie())
         .contentType(ContentType.JSON)
-        .body(String.format(userTemplate, this.getUser(), this.getUser()))
+        .body(String.format(userTemplate, this.getUser() /* TODO: replace String.format with PreparedStatement; bind: this.getUser( */, this.getUser()))
         .post(webGoatUrlConfig.url("access-control/users"))
         .then()
         .statusCode(HttpStatus.SC_OK);
